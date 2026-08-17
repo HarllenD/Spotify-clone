@@ -1,0 +1,101 @@
+/* ============================================
+   HOME PAGE STYLES
+   ============================================ */
+
+.home-page {
+  padding: var(--space-6) var(--space-8);
+  padding-bottom: var(--space-8);
+}
+
+/* ---- Greeting header ---- */
+.home-page__greeting {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--color-text-bright);
+  margin-bottom: var(--space-5);
+  letter-spacing: -0.5px;
+}
+
+/* ---- Featured grid (2x3) ---- */
+.home-page__featured-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+  margin-bottom: var(--space-8);
+}
+
+/* ---- Section ---- */
+.home-page__section {
+  margin-bottom: var(--space-8);
+}
+
+.home-page__section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-5);
+}
+
+.home-page__section-title {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--color-text-bright);
+  letter-spacing: -0.3px;
+}
+
+.home-page__see-all {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-text-dim);
+  text-decoration: none;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  transition: color var(--transition-fast);
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.home-page__see-all:hover {
+  color: var(--color-text-bright);
+}
+
+/* ---- Card grid ---- */
+.home-page__card-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--space-4);
+}
+
+@media (max-width: 1400px) {
+  .home-page__card-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .home-page__card-grid > *:nth-child(n+6) {
+    display: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .home-page__card-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .home-page__card-grid > *:nth-child(n+5) {
+    display: none;
+  }
+}
+
+@media (max-width: 850px) {
+  .home-page__featured-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .home-page__card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .home-page__card-grid > *:nth-child(n+5) {
+    display: block;
+  }
+  .home-page__card-grid > *:nth-child(n+4) {
+    display: none;
+  }
+}

@@ -1,0 +1,162 @@
+/* ============================================
+   CARD COMPONENT STYLES
+   ============================================ */
+
+/* ---- Base card ---- */
+.card {
+  background: var(--color-bg-elevated);
+  border-radius: var(--border-radius-lg);
+  padding: var(--space-4);
+  cursor: pointer;
+  transition: background-color var(--transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover {
+  background: var(--color-bg-highlight);
+}
+
+/* ---- Cover image wrapper ---- */
+.card__cover-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  margin-bottom: var(--space-3);
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+}
+
+.card--artist .card__cover-wrapper {
+  border-radius: var(--border-radius-full);
+}
+
+.card__cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--color-bg-highlight);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---- Gradient placeholder ---- */
+.card__cover-gradient {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card__cover-gradient svg {
+  width: 40%;
+  height: 40%;
+  opacity: 0.45;
+  color: white;
+}
+
+/* ---- Play button overlay ---- */
+.card__play-btn {
+  position: absolute;
+  bottom: var(--space-2);
+  right: var(--space-2);
+  width: 48px;
+  height: 48px;
+  border-radius: var(--border-radius-full);
+  border: none;
+  background: var(--color-accent);
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity var(--transition-base),
+    transform var(--transition-base),
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+  box-shadow: var(--shadow-md);
+}
+
+.card:hover .card__play-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card__play-btn:hover {
+  background: var(--color-accent-hover);
+  transform: scale(1.06) translateY(0) !important;
+  box-shadow: var(--shadow-lg);
+}
+
+.card__play-btn svg {
+  width: 22px;
+  height: 22px;
+  margin-left: 2px; /* optical center for play icon */
+}
+
+/* ---- Text content ---- */
+.card__title {
+  font-size: var(--text-md);
+  font-weight: 700;
+  color: var(--color-text-bright);
+  margin-bottom: var(--space-1);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.card__subtitle {
+  font-size: var(--text-sm);
+  color: var(--color-text-base);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  line-height: var(--leading-normal);
+}
+
+/* ---- Featured row card (horizontal) ---- */
+.featured-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  background: rgba(255,255,255,0.08);
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  transition: background-color var(--transition-base);
+  height: 64px;
+}
+
+.featured-card:hover {
+  background: rgba(255,255,255,0.18);
+}
+
+.featured-card__cover {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.featured-card__cover svg {
+  width: 36%;
+  height: 36%;
+  opacity: 0.4;
+  color: white;
+}
+
+.featured-card__title {
+  font-size: var(--text-md);
+  font-weight: 700;
+  color: var(--color-text-bright);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

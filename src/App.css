@@ -1,0 +1,38 @@
+/* ============================================
+   APP ROOT LAYOUT
+   ============================================ */
+
+.app {
+  display: flex;
+  height: 100vh;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ---- Main body row (sidebar + content) ---- */
+.app__body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ---- Scrollable main content area ---- */
+.app__main {
+  flex: 1;
+  overflow-y: auto;
+  background: linear-gradient(
+    to bottom,
+    var(--color-bg-elevated) 0px,
+    var(--color-bg-base) 340px
+  );
+}
+
+/* ---- Page transition ---- */
+.app__page {
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,307 @@
+/* ============================================
+   PLAYER COMPONENT STYLES
+   ============================================ */
+
+.player {
+  height: var(--player-height);
+  background-color: var(--color-bg-player);
+  border-top: 1px solid var(--color-border);
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  align-items: center;
+  padding: 0 var(--space-4);
+  gap: var(--space-4);
+  flex-shrink: 0;
+  z-index: 20;
+}
+
+/* ---- Track info (left) ---- */
+.player__track {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.player__track-cover {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--border-radius-sm);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.player__track-cover svg {
+  width: 50%;
+  height: 50%;
+  opacity: 0.5;
+  color: white;
+}
+
+.player__track-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.player__track-title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-bright);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transition: color var(--transition-fast);
+}
+
+.player__track-title:hover {
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.player__track-artist {
+  font-size: var(--text-xs);
+  color: var(--color-text-base);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transition: color var(--transition-fast);
+}
+
+.player__track-artist:hover {
+  color: var(--color-text-bright);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.player__heart-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: var(--color-text-dim);
+  cursor: pointer;
+  transition: color var(--transition-fast), transform var(--transition-fast);
+  border-radius: var(--border-radius-full);
+  flex-shrink: 0;
+}
+
+.player__heart-btn:hover {
+  color: var(--color-accent);
+  transform: scale(1.1);
+}
+
+.player__heart-btn--active {
+  color: var(--color-accent);
+}
+
+.player__heart-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---- Controls (center) ---- */
+.player__controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.player__buttons {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.player__control-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: var(--color-text-dim);
+  cursor: pointer;
+  border-radius: var(--border-radius-full);
+  transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.player__control-btn:hover {
+  color: var(--color-text-bright);
+  transform: scale(1.08);
+}
+
+.player__control-btn--active {
+  color: var(--color-accent);
+}
+
+.player__control-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.player__play-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: var(--border-radius-full);
+  background: var(--color-text-bright);
+  color: #000;
+  cursor: pointer;
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.player__play-btn:hover {
+  transform: scale(1.06);
+  background: #e0e0e0;
+}
+
+.player__play-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ---- Progress bar ---- */
+.player__progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: 520px;
+}
+
+.player__time {
+  font-size: var(--text-xs);
+  color: var(--color-text-dim);
+  font-variant-numeric: tabular-nums;
+  width: 36px;
+  flex-shrink: 0;
+}
+
+.player__time--end {
+  text-align: right;
+}
+
+.player__progress-bar {
+  flex: 1;
+  height: 4px;
+  border-radius: var(--border-radius-full);
+  background: var(--color-bg-press);
+  cursor: pointer;
+  position: relative;
+  overflow: visible;
+}
+
+.player__progress-fill {
+  height: 100%;
+  border-radius: var(--border-radius-full);
+  background: var(--color-text-base);
+  position: relative;
+  transition: background-color var(--transition-fast);
+}
+
+.player__progress-bar:hover .player__progress-fill {
+  background: var(--color-accent);
+}
+
+.player__progress-thumb {
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 12px;
+  border-radius: var(--border-radius-full);
+  background: white;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.player__progress-bar:hover .player__progress-thumb {
+  opacity: 1;
+}
+
+/* ---- Volume (right) ---- */
+.player__volume {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.player__vol-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: var(--color-text-dim);
+  cursor: pointer;
+  border-radius: var(--border-radius-full);
+  transition: color var(--transition-fast);
+}
+
+.player__vol-btn:hover {
+  color: var(--color-text-bright);
+}
+
+.player__vol-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.player__vol-bar {
+  width: 96px;
+  height: 4px;
+  border-radius: var(--border-radius-full);
+  background: var(--color-bg-press);
+  cursor: pointer;
+  position: relative;
+}
+
+.player__vol-fill {
+  height: 100%;
+  border-radius: var(--border-radius-full);
+  background: var(--color-text-base);
+  transition: background-color var(--transition-fast);
+}
+
+.player__vol-bar:hover .player__vol-fill {
+  background: var(--color-accent);
+}
+
+.player__vol-thumb {
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 12px;
+  border-radius: var(--border-radius-full);
+  background: white;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.player__vol-bar:hover .player__vol-thumb {
+  opacity: 1;
+}
+
+.player__extra-btns {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
